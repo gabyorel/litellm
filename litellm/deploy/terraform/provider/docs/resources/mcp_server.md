@@ -175,6 +175,7 @@ The following arguments are supported:
 * `token_exchange_endpoint` - (Optional) RFC 8693 token exchange endpoint URL.
 * `audience` - (Optional) Target audience for token exchange.
 * `subject_token_type` - (Optional) Subject token type for token exchange.
+* `requested_token_type` - (Optional) Requested token type for RFC 8693 token exchange, sent only when set. Some token services, such as Google STS, require it.
 * `token_exchange_profile` - (Optional) Token exchange profile.
 * `scopes` - (Optional) List of OAuth scopes. Returned by the proxy and tracked for drift.
 * `token_endpoint_auth_method` - (Optional) Token endpoint authentication method, either `client_secret_basic` or `client_secret_post`. Supply `client_private_key_wo` for private-key JWT authentication.

@@ -24,6 +24,7 @@ func resourceLiteLLMMCPServer() *schema.Resource {
 			"token_exchange_endpoint":                  {Type: schema.TypeString, Optional: true, Computed: true},
 			"audience":                                 {Type: schema.TypeString, Optional: true, Computed: true},
 			"subject_token_type":                       {Type: schema.TypeString, Optional: true, Computed: true},
+			"requested_token_type":                     {Type: schema.TypeString, Optional: true, Computed: true},
 			"token_exchange_profile":                   {Type: schema.TypeString, Optional: true, Computed: true},
 			"token_endpoint_auth_method":               {Type: schema.TypeString, Optional: true, ValidateFunc: validation.StringInSlice([]string{"client_secret_basic", "client_secret_post"}, false)},
 			"upstream_resource":                        {Type: schema.TypeString, Optional: true, Computed: true},

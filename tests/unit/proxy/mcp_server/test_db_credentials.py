@@ -1666,6 +1666,7 @@ def test_prepare_mcp_server_data_create_carries_token_exchange_columns():
         token_exchange_endpoint="https://idp.example.com/oauth2/token",
         audience="https://upstream.example.com",
         subject_token_type="urn:ietf:params:oauth:token-type:jwt",
+        requested_token_type="urn:ietf:params:oauth:token-type:access_token",
         token_exchange_profile="entra_obo",
         credentials={"client_id": "te-client", "client_secret": "te-secret"},
     )
@@ -1675,6 +1676,7 @@ def test_prepare_mcp_server_data_create_carries_token_exchange_columns():
     assert data["token_exchange_endpoint"] == "https://idp.example.com/oauth2/token"
     assert data["audience"] == "https://upstream.example.com"
     assert data["subject_token_type"] == "urn:ietf:params:oauth:token-type:jwt"
+    assert data["requested_token_type"] == "urn:ietf:params:oauth:token-type:access_token"
     assert data["token_exchange_profile"] == "entra_obo"
 
 
@@ -1689,6 +1691,7 @@ def test_prepare_mcp_server_data_update_carries_token_exchange_columns():
         token_exchange_endpoint="https://idp.example.com/oauth2/token",
         audience="https://upstream.example.com",
         subject_token_type="urn:ietf:params:oauth:token-type:jwt",
+        requested_token_type="urn:ietf:params:oauth:token-type:access_token",
         token_exchange_profile="entra_obo",
     )
 
@@ -1697,6 +1700,7 @@ def test_prepare_mcp_server_data_update_carries_token_exchange_columns():
     assert data["token_exchange_endpoint"] == "https://idp.example.com/oauth2/token"
     assert data["audience"] == "https://upstream.example.com"
     assert data["subject_token_type"] == "urn:ietf:params:oauth:token-type:jwt"
+    assert data["requested_token_type"] == "urn:ietf:params:oauth:token-type:access_token"
     assert data["token_exchange_profile"] == "entra_obo"
 
 

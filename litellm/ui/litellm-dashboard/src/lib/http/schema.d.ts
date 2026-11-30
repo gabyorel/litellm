@@ -38575,6 +38575,8 @@ export interface components {
             } | null;
             /** Registration Url */
             registration_url?: string | null;
+            /** Requested Token Type */
+            requested_token_type?: string | null;
             /** Review Notes */
             review_notes?: string | null;
             /** Reviewed At */
@@ -41602,6 +41604,8 @@ export interface components {
             id_jag_subject_source?: string | null;
             /** Redirect Uris */
             redirect_uris?: string[] | null;
+            /** Requested Token Type */
+            requested_token_type?: string | null;
             /** Scopes */
             scopes?: string[] | null;
             /** Subject Token Type */
@@ -43119,6 +43123,8 @@ export interface components {
             per_server_oauth_discovery: boolean;
             /** Registration Url */
             registration_url?: string | null;
+            /** Requested Token Type */
+            requested_token_type?: string | null;
             /** Rpm */
             rpm?: number | null;
             /** Server Id */
@@ -54327,6 +54333,8 @@ export interface components {
             preserve_explicit_oauth_settings: boolean;
             /** Registration Url */
             registration_url?: string | null;
+            /** Requested Token Type */
+            requested_token_type?: string | null;
             /** Rpm */
             rpm?: number | null;
             /** Server Id */

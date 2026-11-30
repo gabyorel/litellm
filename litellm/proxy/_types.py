@@ -1501,6 +1501,7 @@ class NewMCPServerRequest(LiteLLMPydanticObjectBase):
     token_exchange_endpoint: str | None = None
     audience: str | None = None
     subject_token_type: str | None = None
+    requested_token_type: str | None = None
     token_exchange_profile: str | None = None
     allow_all_keys: bool = False
     available_on_public_internet: bool = True
@@ -1618,6 +1619,7 @@ class UpdateMCPServerRequest(LiteLLMPydanticObjectBase):
     token_exchange_endpoint: str | None = None
     audience: str | None = None
     subject_token_type: str | None = None
+    requested_token_type: str | None = None
     token_exchange_profile: str | None = None
     allow_all_keys: bool = False
     available_on_public_internet: bool = True

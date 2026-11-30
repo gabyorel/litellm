@@ -161,6 +161,23 @@ const TokenExchangeFormFields: React.FC<TokenExchangeFormFieldsProps> = ({ isEdi
               />
             )}
           </MountedFormField>
+          <MountedFormField
+            label={
+              <FieldLabel
+                label={t("mcpServers.tokenExchangeFormFields.requestedTokenType.label")}
+                tooltip={t("mcpServers.tokenExchangeFormFields.requestedTokenType.tooltip")}
+              />
+            }
+            name="requested_token_type"
+          >
+            {(control) => (
+              <Input
+                {...textControl(control)}
+                placeholder="urn:ietf:params:oauth:token-type:access_token"
+                className={fieldClassName}
+              />
+            )}
+          </MountedFormField>
         </>
       )}
       <MountedFormField

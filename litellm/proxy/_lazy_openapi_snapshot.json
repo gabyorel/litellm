@@ -38513,6 +38513,17 @@
               ],
               "title": "Redirect Uris"
             },
+            "requested_token_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Token Type"
+            },
             "scopes": {
               "anyOf": [
                 {
@@ -38989,6 +39000,17 @@
                 }
               ],
               "title": "Registration Url"
+            },
+            "requested_token_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Token Type"
             },
             "rpm": {
               "anyOf": [
@@ -40883,6 +40905,17 @@
               ],
               "title": "Registration Url"
             },
+            "requested_token_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Token Type"
+            },
             "review_notes": {
               "anyOf": [
                 {
@@ -41408,6 +41441,17 @@
               ],
               "title": "Redirect Uris"
             },
+            "requested_token_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Token Type"
+            },
             "scopes": {
               "anyOf": [
                 {
@@ -41884,6 +41928,17 @@
                 }
               ],
               "title": "Registration Url"
+            },
+            "requested_token_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Token Type"
             },
             "rpm": {
               "anyOf": [
@@ -44141,6 +44196,17 @@
               ],
               "title": "Registration Url"
             },
+            "requested_token_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Token Type"
+            },
             "review_notes": {
               "anyOf": [
                 {
@@ -44882,6 +44948,17 @@
                 }
               ],
               "title": "Redirect Uris"
+            },
+            "requested_token_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Token Type"
             },
             "scopes": {
               "anyOf": [
@@ -45987,6 +46064,17 @@
               ],
               "title": "Registration Url"
             },
+            "requested_token_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Token Type"
+            },
             "rpm": {
               "anyOf": [
                 {
@@ -46557,6 +46645,17 @@
                 }
               ],
               "title": "Registration Url"
+            },
+            "requested_token_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Token Type"
             },
             "rpm": {
               "anyOf": [
@@ -49039,6 +49138,17 @@
               ],
               "title": "Redirect Uris"
             },
+            "requested_token_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Token Type"
+            },
             "scopes": {
               "anyOf": [
                 {
@@ -49515,6 +49625,17 @@
                 }
               ],
               "title": "Registration Url"
+            },
+            "requested_token_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Token Type"
             },
             "rpm": {
               "anyOf": [

@@ -3629,6 +3629,8 @@ class MCPServerManager:
             subject_token_type=mcp_server.subject_token_type
             or (credentials_dict.get("subject_token_type") if credentials_dict else None)
             or DEFAULT_SUBJECT_TOKEN_TYPE,
+            requested_token_type=mcp_server.requested_token_type
+            or (credentials_dict.get("requested_token_type") if credentials_dict else None),
             upstream_resource=(credentials_dict.get("upstream_resource") if credentials_dict else None),
             upstream_token_header=(credentials_dict.get("upstream_token_header") if credentials_dict else None),
             # ID-JAG fields — read from credentials JSON blob
@@ -8060,6 +8062,7 @@ class MCPServerManager:
             token_exchange_endpoint=server.token_exchange_endpoint,
             audience=server.audience,
             subject_token_type=server.subject_token_type,
+            requested_token_type=server.requested_token_type,
             token_exchange_profile=server.token_exchange_profile,
             allow_all_keys=server.allow_all_keys,
             instructions=server.instructions,
@@ -8176,6 +8179,7 @@ class MCPServerManager:
             token_exchange_endpoint=server.token_exchange_endpoint,
             audience=server.audience,
             subject_token_type=server.subject_token_type,
+            requested_token_type=server.requested_token_type,
             token_exchange_profile=server.token_exchange_profile,
             allow_all_keys=server.allow_all_keys,
             available_on_public_internet=server.available_on_public_internet,

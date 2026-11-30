@@ -219,6 +219,7 @@ type MCPServerRequest struct {
 	TokenExchangeEndpoint string `json:"token_exchange_endpoint,omitempty"`
 	Audience              string `json:"audience,omitempty"`
 	SubjectTokenType      string `json:"subject_token_type,omitempty"`
+	RequestedTokenType    string `json:"requested_token_type,omitempty"`
 	TokenExchangeProfile  string `json:"token_exchange_profile,omitempty"`
 }
 
@@ -272,6 +273,7 @@ type MCPServerResponse struct {
 	TokenExchangeEndpoint string          `json:"token_exchange_endpoint,omitempty"`
 	Audience              string          `json:"audience,omitempty"`
 	SubjectTokenType      string          `json:"subject_token_type,omitempty"`
+	RequestedTokenType    string          `json:"requested_token_type,omitempty"`
 	TokenExchangeProfile  string          `json:"token_exchange_profile,omitempty"`
 }
 

@@ -13630,6 +13630,10 @@
         "label": "Subject Token Type (optional)",
         "tooltip": "Type of the user's incoming token (RFC 8693 subject_token_type). Defaults to urn:ietf:params:oauth:token-type:access_token."
       },
+      "requestedTokenType": {
+        "label": "Requested Token Type (optional)",
+        "tooltip": "Type of token to ask the token service for (RFC 8693 requested_token_type). Left out of the request when empty. Some token services, such as Google STS, require it."
+      },
       "scopes": {
         "label": "Scopes (optional)",
         "labelEntraObo": "Scopes",

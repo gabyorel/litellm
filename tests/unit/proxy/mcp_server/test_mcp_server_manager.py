@@ -2864,6 +2864,31 @@ class TestMCPServerManager:
         assert spec.config.profile == "entra_obo"
 
     @pytest.mark.asyncio
+    async def test_requested_token_type_column_reaches_the_token_exchange_config(self):
+        from litellm.proxy.mcp_server.outbound_credentials.adapter import to_server_spec
+        from litellm.proxy.mcp_server.outbound_credentials.types import TokenExchangeConfig
+
+        manager = MCPServerManager()
+        row = LiteLLM_MCPServerTable(
+            server_id="rtt-db-1",
+            alias="rtt_db",
+            url="https://up.example.com/mcp",
+            transport=MCPTransport.http,
+            auth_type=MCPAuth.oauth2_token_exchange,
+            token_exchange_endpoint="https://sts.example.com/v1/token",
+            requested_token_type="urn:ietf:params:oauth:token-type:access_token",
+            credentials={"client_id": "cid", "client_secret": "csec"},
+            created_at=datetime.now(),
+            updated_at=datetime.now(),
+        )
+
+        built = await manager.build_mcp_server_from_table(row, credentials_are_encrypted=False)
+        spec = to_server_spec(built)
+
+        assert spec is not None and isinstance(spec.config, TokenExchangeConfig)
+        assert spec.config.requested_token_type == "urn:ietf:params:oauth:token-type:access_token"
+
+    @pytest.mark.asyncio
     async def test_upstream_resource_survives_db_credentials_round_trip(self):
         """A server persisted through the management API carries upstream_resource in its
         credentials blob, mirroring id_jag_resource. Without reading it back on the DB build, a

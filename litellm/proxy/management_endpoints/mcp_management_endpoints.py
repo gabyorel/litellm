@@ -828,6 +828,7 @@ if MCP_AVAILABLE:
         sanitized.token_exchange_endpoint = None
         sanitized.audience = None
         sanitized.subject_token_type = None
+        sanitized.requested_token_type = None
         sanitized.token_exchange_profile = None
         # Drop env vars entirely rather than only blanking global values: the
         # names alone (DB_PASSWORD, GITHUB_API_KEY, ...) leak what secrets the
@@ -876,6 +877,7 @@ if MCP_AVAILABLE:
         sanitized.token_exchange_endpoint = None
         sanitized.audience = None
         sanitized.subject_token_type = None
+        sanitized.requested_token_type = None
         sanitized.token_exchange_profile = None
 
         sanitized.health_check_error = None

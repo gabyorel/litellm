@@ -116,6 +116,7 @@ _AUTH_FLOW_SCOPED_FIELDS: Final["frozenset[str]"] = frozenset(
         "token_exchange_endpoint",
         "audience",
         "subject_token_type",
+        "requested_token_type",
         "token_exchange_profile",
     }
 )
@@ -171,6 +172,7 @@ _TokenExchangeColumnField: TypeAlias = Literal[
     "token_exchange_endpoint",
     "audience",
     "subject_token_type",
+    "requested_token_type",
     "token_exchange_profile",
 ]
 _TOKEN_EXCHANGE_COLUMN_FIELDS: Final["frozenset[_TokenExchangeColumnField]"] = frozenset(
@@ -178,6 +180,7 @@ _TOKEN_EXCHANGE_COLUMN_FIELDS: Final["frozenset[_TokenExchangeColumnField]"] = f
         "token_exchange_endpoint",
         "audience",
         "subject_token_type",
+        "requested_token_type",
         "token_exchange_profile",
     }
 )

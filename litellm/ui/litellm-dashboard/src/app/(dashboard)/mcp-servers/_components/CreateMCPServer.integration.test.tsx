@@ -1140,6 +1140,9 @@ describe("CreateMCPServer", () => {
       fireEvent.change(screen.getByPlaceholderText("Enter OAuth client secret"), {
         target: { value: "te-client-secret" },
       });
+      fireEvent.change(screen.getByLabelText(/Requested Token Type/), {
+        target: { value: "urn:ietf:params:oauth:token-type:access_token" },
+      });
 
       vi.mocked(networking.createMCPServer).mockResolvedValue({
         server_id: "new-server-te",
@@ -1167,6 +1170,7 @@ describe("CreateMCPServer", () => {
       expect(payload.auth_type).toBe("oauth2_token_exchange");
       expect(payload.token_exchange_endpoint).toBe("https://idp.example.com/oauth2/token");
       expect(payload.token_exchange_profile).toBe("rfc8693");
+      expect(payload.requested_token_type).toBe("urn:ietf:params:oauth:token-type:access_token");
       expect(payload.credentials).toMatchObject({
         client_id: "te-client-id",
         client_secret: "te-client-secret",

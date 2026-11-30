@@ -13630,6 +13630,10 @@
         "label": "主体令牌类型（可选）",
         "tooltip": "用户传入令牌的类型（RFC 8693 subject_token_type），默认为 urn:ietf:params:oauth:token-type:access_token。"
       },
+      "requestedTokenType": {
+        "label": "请求的令牌类型（可选）",
+        "tooltip": "向令牌服务请求的令牌类型（RFC 8693 requested_token_type）。留空时不随请求发送。部分令牌服务（如 Google STS）要求提供此值。"
+      },
       "scopes": {
         "label": "权限范围（可选）",
         "labelEntraObo": "权限范围",

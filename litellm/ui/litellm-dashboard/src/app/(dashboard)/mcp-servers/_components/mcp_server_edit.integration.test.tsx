@@ -191,7 +191,7 @@ const CASES: readonly Case[] = [
     },
   },
   {
-    label: "token_exchange mounts audience and subject_token_type as undefined",
+    label: "token_exchange mounts audience, subject_token_type and requested_token_type as undefined",
     server: {
       ...BASE,
       auth_type: "oauth2_token_exchange",
@@ -203,13 +203,34 @@ const CASES: readonly Case[] = [
       audience: undefined,
       auth_type: "oauth2_token_exchange",
       credentials: { client_id: "cid", client_secret: "csec" },
+      requested_token_type: undefined,
       subject_token_type: undefined,
       token_exchange_endpoint: "https://idp/x",
       token_exchange_profile: undefined,
     },
   },
   {
-    label: "token_exchange entra_obo omits audience and subject_token_type as keys",
+    label: "token_exchange keeps a saved requested_token_type on save",
+    server: {
+      ...BASE,
+      auth_type: "oauth2_token_exchange",
+      token_exchange_endpoint: "https://idp/x",
+      requested_token_type: "urn:ietf:params:oauth:token-type:access_token",
+      credentials: CREDS,
+    },
+    expected: {
+      ...EXPECTED_BASE,
+      audience: undefined,
+      auth_type: "oauth2_token_exchange",
+      credentials: { client_id: "cid", client_secret: "csec" },
+      requested_token_type: "urn:ietf:params:oauth:token-type:access_token",
+      subject_token_type: undefined,
+      token_exchange_endpoint: "https://idp/x",
+      token_exchange_profile: undefined,
+    },
+  },
+  {
+    label: "token_exchange entra_obo omits audience, subject_token_type and requested_token_type as keys",
     server: {
       ...BASE,
       auth_type: "oauth2_token_exchange",

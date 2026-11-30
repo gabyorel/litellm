@@ -20,7 +20,7 @@ func TestMCPServerOAuthRequestsAndReadBack(t *testing.T) {
 		"token_url": "https://id.example.com/token", "registration_url": "https://id.example.com/register",
 		"oauth2_flow": "client_credentials", "token_exchange_endpoint": "https://id.example.com/exchange",
 		"audience": "api", "subject_token_type": "urn:ietf:params:oauth:token-type:access_token",
-		"token_exchange_profile": "custom",
+		"requested_token_type": "urn:ietf:params:oauth:token-type:access_token", "token_exchange_profile": "custom",
 	}
 	credentials := map[string]interface{}{
 		"scopes": []interface{}{"read", "write"}, "token_endpoint_auth_method": "client_secret_basic",

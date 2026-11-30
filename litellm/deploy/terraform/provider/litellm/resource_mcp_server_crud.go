@@ -35,6 +35,7 @@ func buildMCPServerRequest(d *schema.ResourceData) *MCPServerRequest {
 		TokenExchangeEndpoint: d.Get("token_exchange_endpoint").(string),
 		Audience:              d.Get("audience").(string),
 		SubjectTokenType:      d.Get("subject_token_type").(string),
+		RequestedTokenType:    d.Get("requested_token_type").(string),
 		TokenExchangeProfile:  d.Get("token_exchange_profile").(string),
 	}
 
@@ -158,6 +159,7 @@ func updateSchemaFromResponse(d *schema.ResourceData, resp *MCPServerResponse) e
 	d.Set("token_exchange_endpoint", resp.TokenExchangeEndpoint)
 	d.Set("audience", resp.Audience)
 	d.Set("subject_token_type", resp.SubjectTokenType)
+	d.Set("requested_token_type", resp.RequestedTokenType)
 	d.Set("token_exchange_profile", resp.TokenExchangeProfile)
 	var credentials struct {
 		Scopes           []string `json:"scopes"`
@@ -325,7 +327,8 @@ func resourceLiteLLMMCPServerUpdate(d *schema.ResourceData, m interface{}) error
 		body["preserve_explicit_oauth_settings"] = true
 	}
 	setMCPStringUpdates(d, body, resendOAuthSettings, "issuer", "authorization_url", "token_url", "registration_url",
-		"oauth2_flow", "token_exchange_endpoint", "audience", "subject_token_type", "token_exchange_profile")
+		"oauth2_flow", "token_exchange_endpoint", "audience", "subject_token_type", "requested_token_type",
+		"token_exchange_profile")
 
 	credentials, ok := body["credentials"].(map[string]interface{})
 	if !ok {

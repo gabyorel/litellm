@@ -97,7 +97,7 @@ describe("edit root: auth_type gates", () => {
     );
   });
 
-  it("gates audience and subject_token_type on the entra_obo token-exchange profile", () => {
+  it("gates audience, subject_token_type and requested_token_type on the entra_obo token-exchange profile", () => {
     const rfc = editRoot({ transport: "http", auth_type: "oauth2_token_exchange", token_exchange_profile: "rfc8693" });
     const entra = editRoot({
       transport: "http",
@@ -106,8 +106,10 @@ describe("edit root: auth_type gates", () => {
     });
     expect(rfc).toContain("audience");
     expect(rfc).toContain("subject_token_type");
+    expect(rfc).toContain("requested_token_type");
     expect(entra).not.toContain("audience");
     expect(entra).not.toContain("subject_token_type");
+    expect(entra).not.toContain("requested_token_type");
     expect(entra).toContain("token_exchange_profile");
   });
 
@@ -318,6 +320,7 @@ describe("edit root: exact mounted set per auth configuration", () => {
           "token_exchange_endpoint",
           "audience",
           "subject_token_type",
+          "requested_token_type",
           "env_vars",
           ...PERMS,
         ],

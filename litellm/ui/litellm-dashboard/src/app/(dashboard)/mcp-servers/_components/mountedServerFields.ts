@@ -92,7 +92,7 @@ const authSubtreeRoot = ({ authType, oauthFlowType, tokenExchangeProfile }: Auth
   if (authType === AUTH_TYPE.OAUTH2_TOKEN_EXCHANGE) {
     return tokenExchangeProfile === ENTRA_OBO_PROFILE
       ? ["token_exchange_profile", "token_exchange_endpoint"]
-      : ["token_exchange_profile", "token_exchange_endpoint", "audience", "subject_token_type"];
+      : ["token_exchange_profile", "token_exchange_endpoint", "audience", "subject_token_type", "requested_token_type"];
   }
   if (authType === AUTH_TYPE.OAUTH2_ID_JAG) {
     return ["token_exchange_endpoint", "audience", "subject_token_type"];

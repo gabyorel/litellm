@@ -238,6 +238,15 @@ class MCPCredentials(TypedDict, total=False):
     the top-level request field.
     """
 
+    requested_token_type: str | None  # writable-ok: db.py pops the legacy blob copy into its column
+    """
+    Requested token type for OAuth 2.0 Token Exchange (RFC 8693), sent only when set.
+
+    Legacy input shape: lifted into the dedicated ``requested_token_type`` column on
+    write and stripped from the stored blob; the column is authoritative. Prefer
+    the top-level request field.
+    """
+
     id_jag_resource_token_endpoint: str | None
     """
     Resource authorization server JWT-bearer (RFC 7523) endpoint for ID-JAG leg 2
